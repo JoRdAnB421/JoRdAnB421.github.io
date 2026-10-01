@@ -61,6 +61,13 @@
       border-bottom: 1px solid var(--navy-dim);
     }
 
+    /* Past-talks heading is deliberately muted so the two
+       sections don't read with equal visual weight. */
+    .talks-heading--past {
+      color: var(--text2);
+      margin-top: 2.5rem;
+    }
+
     .talks-list {
       display: flex;
       flex-direction: column;
@@ -83,12 +90,46 @@
     .talk-entry:first-child { padding-top: 0; }
     .talk-entry:last-child  { border-bottom: none; }
 
+    /* Upcoming talks get a gold left edge + tint so they pop out */
+    .talk-entry--upcoming {
+      border-left: 2px solid var(--gold);
+      background: var(--gold-dim);
+      padding: 1.4rem 1rem 1.4rem 1.1rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .talk-entry--upcoming:first-child { padding-top: 1.4rem; }
+
+    /* Past talks are dimmed back so the eye lands on upcoming first */
+    .talk-entry--past {
+      opacity: 0.8;
+    }
+
+    .talk-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    .talk-badge--upcoming {
+      background: var(--gold);
+      color: var(--surface);
+      font-weight: 600;
+    }
+
     .talk-event {
       font-family: var(--font-head);
       font-size: 0.95rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 0.2rem;
+    }
+
+    .talk-entry--past .talk-event {
+      color: var(--text2);
     }
 
     .talk-title {
@@ -107,6 +148,7 @@
     .talk-right {
       text-align: right;
       min-width: 90px;
+      max-width: 160px;
     }
 
     .talk-date {
@@ -123,7 +165,11 @@
       color: var(--text3);
       letter-spacing: 0.04em;
       margin-top: 0.2rem;
-      white-space: nowrap;
+      white-space: normal;
+    }
+
+    .talk-entry--past .talk-date {
+      color: var(--text2);
     }
 
     /* ── YouTube sidebar ────────────────────────────────── */
@@ -257,8 +303,8 @@
     <p class="section-label reveal">// science communication</p>
     <h1 class="section-title reveal">Outreach &amp; Talks</h1>
     <p class="section-sub reveal">
-      Making astrophysics make sense — in pubs, lecture theatres,
-      and eventually on YouTube.
+      Making astrophysics make sense: in pubs, lecture theatres,
+      and across the socials!
     </p>
 
     <!-- ↓ Edit this quote or remove the whole block if you prefer -->
@@ -275,12 +321,13 @@
         <h2 class="talks-heading">// Upcoming talks</h2>
 
         <div class="talks-list">
-          <div class="talk-entry">
+          <div class="talk-entry talk-entry--upcoming">
             <div class="talk-left">
+              <span class="talk-badge talk-badge--upcoming">Upcoming</span>
               <div class="talk-event">Pints of Knowledge</div>
               <div class="talk-title">"Ripples in Spacetime: Hearing the Universe dance"</div>
               <div class="talk-desc">
-                An overview of the current state of gravitational wave research. Starting from the basics; 
+                An overview of the current state of gravitational wave research. Starting from the basics;
                 what is gravity?, what are gravitational waves really?, and moving into the current detection
                 pipelines, recent observations, and the exciting future ahead.
               </div>
@@ -292,9 +339,9 @@
             </div>
           </div>
         </div>
-      
-        
-        <h2 class="talks-heading">// previous talks &amp; events</h2>
+
+
+        <h2 class="talks-heading talks-heading--past">// previous talks &amp; events</h2>
 
         <div class="talks-list">
 
@@ -306,7 +353,7 @@
 
           <!-- Talk 1 — most recent -->
 
-           <div class="talk-entry">
+           <div class="talk-entry talk-entry--past">
              <div class="talk-left">
                <div class="talk-event">Pints of Knowledge</div>
                <div class="talk-title">"A Physicist's Guide to Simulating the Universe"</div>
@@ -320,7 +367,7 @@
              </div>
            </div>
 
-           <div class="talk-entry">
+           <div class="talk-entry talk-entry--past">
              <div class="talk-left">
                <div class="talk-event">Pints of Knowledge</div>
                <div class="talk-title">"One Theory to Rule Them all: a search for a theory of everything"</div>
@@ -334,7 +381,7 @@
              </div>
            </div>
 
-           <div class="talk-entry">
+           <div class="talk-entry talk-entry--past">
             <div class="talk-left">
               <div class="talk-event">Pints of Knowledge</div>
               <div class="talk-title">"a Tale of Two Stars"</div>
@@ -349,7 +396,7 @@
             </div>
           </div>
 
-          <div class="talk-entry">
+          <div class="talk-entry talk-entry--past">
             <div class="talk-left">
               <!-- ↓ Edit event name -->
               <div class="talk-event">Pints of Knowledge</div>
@@ -370,7 +417,7 @@
           </div>
 
           <!-- Talk 2 -->
-          <div class="talk-entry">
+          <div class="talk-entry talk-entry--past">
             <div class="talk-left">
               <div class="talk-event">Techniquest - Internal talk</div>
               <div class="talk-title">"What are gravitational waves?"</div>
@@ -386,7 +433,7 @@
           </div>
 
           <!-- Talk 3 — PhD era outreach -->
-          <div class="talk-entry">
+          <div class="talk-entry talk-entry--past">
             <div class="talk-left">
               <!-- ↓ Edit to match your PhD outreach events -->
               <div class="talk-event">Astronomy on Tap </div>
